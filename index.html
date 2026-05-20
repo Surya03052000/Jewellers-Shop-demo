@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aarish Jewellers </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="aarish_logo.png">
+  <script src="https://kit.fontawesome.com/ade51e6179.js" crossorigin="anonymous"></script>
+  <style>
+    /* ══════════════════════════════════════
+       ROOT & RESET
+    ══════════════════════════════════════ */
+    :root {
+      --gold-deep:   #7a5c10;
+      --gold-mid:    #b8860b;
+      --gold:        #d4af37;
+      --gold-light:  #f0d060;
+      --gold-pale:   #fff8e7;
+      --gold-shine:  #ffe066;
+      --silver-deep: #4a4a5a;
+      --silver-mid:  #8a8aaa;
+      --silver-light:#c8c8e0;
+      --silver-pale: #f2f2f8;
+      --dark:        #1a1208;
+      --dark2:       #2e2010;
+      --text:        #3a2e10;
+      --text-lt:     #6a5a30;
+      --ff-display:  'Cinzel', serif;
+      --ff-body:     'Cormorant Garamond', serif;
+      --ff-ui:       'Lato', sans-serif;
+      --ease:        cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--gold-pale); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gold-pale); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+    /* ══════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════ */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: linear-gradient(90deg,rgba(26,18,8,.97),rgba(46,32,16,.97));
+      border-bottom: 1px solid rgba(212,175,55,.2);
+      backdrop-filter: blur(12px);
+      transition: padding .35s var(--ease), box-shadow .35s;
+    }
+    .navbar.scrolled { padding: 12px 60px; box-shadow: 0 4px 30px rgba(0,0,0,.4); }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo-icon { font-size:1.6rem; color:var(--gold); animation: pulse-glow 3s ease-in-out infinite; }
+    @keyframes pulse-glow { 0%,100%{text-shadow:0 0 12px rgba(212,175,55,.5)} 50%{text-shadow:0 0 24px rgba(212,175,55,.9)} }
+    .logo-text { font-family:var(--ff-display); font-size:1.3rem; font-weight:600; color:var(--gold); letter-spacing:2px; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { font-family:var(--ff-display); font-size:.78rem; letter-spacing:2px; text-transform:uppercase; color:rgba(240,208,96,.75); text-decoration:none; position:relative; transition:color .35s; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width .35s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .burger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; }
+    .burger span { display:block; width:24px; height:2px; background:var(--gold); transition:.35s; }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .hero {
+      min-height: 100vh; position:relative;
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 70% 60% at 60% 40%,rgba(212,175,55,.18) 0%,transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 20% 80%,rgba(180,130,20,.12) 0%,transparent 60%),
+                  linear-gradient(160deg,#0e0a04 0%,#1e1508 40%,#2e2010 70%,#1a1208 100%);
+    }
+    .hero-bg::before {
+      content:''; position:absolute; inset:0;
+      background-image: radial-gradient(circle,rgba(255,224,102,.35) 1px,transparent 1px),
+                        radial-gradient(circle,rgba(212,175,55,.25) 1px,transparent 1px);
+      background-size: 80px 80px, 130px 130px;
+      animation: drift 18s linear infinite; opacity:.4;
+    }
+    @keyframes drift { to { background-position: 80px 80px, 170px 170px; } }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(to right,rgba(10,6,2,.55) 0%,transparent 60%); }
+    .hero-content {
+      position:relative; z-index:3; text-align:left; max-width:620px; padding:0 60px;
+      animation: fadeSlideUp 1.2s ease both;
+    }
+    @keyframes fadeSlideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+    .hero-tagline { font-family:var(--ff-display); font-size:.72rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold); opacity:.85; margin-bottom:16px; }
+    .hero-title { font-family:var(--ff-display); font-size:clamp(2.8rem,6vw,5.5rem); font-weight:700; color:#fff; line-height:1.1; margin-bottom:20px; text-shadow:0 4px 30px rgba(0,0,0,.4); }
+    .hero-title em { font-family:var(--ff-body); font-weight:300; font-style:italic; color:var(--gold); display:block; }
+    .hero-sub { font-size:1.15rem; font-weight:300; color:rgba(255,248,231,.75); line-height:1.7; margin-bottom:36px; }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+    .btn { display:inline-block; font-family:var(--ff-display); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; padding:14px 32px; border-radius:2px; text-decoration:none; transition:all .35s; cursor:pointer; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold-mid),var(--gold),var(--gold-mid)); background-size:200% 100%; color:var(--dark); border:none; box-shadow:0 4px 20px rgba(212,175,55,.4); }
+    .btn-gold:hover { background-position:100% 0; box-shadow:0 6px 30px rgba(212,175,55,.65); transform:translateY(-2px); }
+    .btn-outline { background:transparent; color:var(--gold); border:1px solid rgba(212,175,55,.5); }
+    .btn-outline:hover { background:rgba(212,175,55,.1); border-color:var(--gold); transform:translateY(-2px); }
+    .gem { position:absolute; z-index:2; color:var(--gold); opacity:.15; font-size:4rem; animation:floatGem 6s ease-in-out infinite; pointer-events:none; }
+    .gem1{top:15%;right:12%;animation-delay:0s;font-size:5rem}
+    .gem2{top:55%;right:28%;animation-delay:2s;font-size:3rem}
+    .gem3{bottom:18%;right:8%;animation-delay:4s;font-size:2.5rem}
+    @keyframes floatGem { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-20px) rotate(15deg)} }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    .about-section {
+      background:linear-gradient(180deg,var(--gold-pale) 0%,#fff3d0 50%,var(--gold-pale) 100%);
+      padding:100px 80px; display:flex; gap:60px; align-items:center;
+    }
+    .about-img-wrap { flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14px; max-width:380px; }
+    .aimg { border-radius:12px; overflow:hidden; }
+    .aimg img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s var(--ease); }
+    .aimg:hover img { transform:scale(1.05); }
+    .aimg-tall { grid-column:1; grid-row:1/3; }
+    .aimg-tall img { height:260px; }
+    .aimg-sm img { height:120px; }
+    .about-text { flex:1; }
+    .eyebrow { display:inline-block; font-family:var(--ff-display); font-size:.68rem; letter-spacing:4px; text-transform:uppercase; color:var(--gold-mid); margin-bottom:14px; }
+    .section-title { font-family:var(--ff-display); font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:600; line-height:1.2; color:var(--dark); margin-bottom:24px; }
+    .section-title em { font-family:var(--ff-body); font-style:italic; font-weight:300; color:var(--gold-mid); }
+    .about-text p { font-size:1.05rem; line-height:1.85; color:var(--text-lt); margin-bottom:16px; }
+    .about-stats { display:flex; gap:36px; margin-top:36px; }
+    .stat { text-align:center; }
+    .stat strong { display:block; font-family:var(--ff-display); font-size:2.2rem; font-weight:700; color:var(--gold-mid); }
+    .stat span { font-family:var(--ff-ui); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-lt); }
+
+    /* ══════════════════════════════════════
+       SECTION HEADERS
+    ══════════════════════════════════════ */
+    .collection-section { padding:90px 60px; }
+    .gold-section { background:linear-gradient(160deg,#1a1208 0%,#2e2010 30%,#1e1608 60%,#0e0804 100%); }
+    .silver-section { background:linear-gradient(160deg,#f2f2f8 0%,#e8e8f0 30%,#f0f0fa 60%,#e0e0ee 100%); }
+    .sec-head { text-align:center; margin-bottom:60px; }
+    .gold-section .eyebrow { color:var(--gold-light); }
+    .gold-section .section-title { color:#fff; }
+    .gold-section .section-title em { color:var(--gold); }
+    .gold-section .sec-desc { color:rgba(255,248,231,.65); }
+    .silver-section .eyebrow { color:var(--silver-mid); }
+    .silver-section .section-title { color:var(--silver-deep); }
+    .silver-section .section-title em { color:var(--silver-mid); }
+    .silver-section .sec-desc { color:var(--silver-mid); }
+    .sec-desc { font-size:1.05rem; font-weight:300; line-height:1.8; max-width:520px; margin:0 auto 24px; }
+    .divider { display:flex; align-items:center; justify-content:center; gap:16px; color:var(--gold); font-size:1.2rem; }
+    .divider::before,.divider::after { content:''; flex:1; max-width:120px; height:1px; background:linear-gradient(to right,transparent,var(--gold),transparent); }
+    .silver-div { color:var(--silver-mid); }
+    .silver-div::before,.silver-div::after { background:linear-gradient(to right,transparent,var(--silver-mid),transparent); }
+
+    /* ══════════════════════════════════════
+       PRODUCTS GRID
+    ══════════════════════════════════════ */
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:28px; max-width:1200px; margin:0 auto; }
+
+    /* ══════════════════════════════════════
+       UNIQUE TWO-STAGE HOVER CARD
+       Stage 1 (hover): image zoom + gold
+         curtain slides up with name
+       Stage 2 (0.3s delay): enquiry panel
+         rises from bottom with wave
+    ══════════════════════════════════════ */
+    .flip-card {
+      position: relative;
+      height: 390px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0,0,0,.35);
+      transition: box-shadow .4s ease, transform .4s ease;
+    }
+    .flip-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+
+    /* ── BASE IMAGE ── */
+    .flip-card .card-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform .7s cubic-bezier(.25,.46,.45,.94),
+                  filter .7s ease;
+      filter: brightness(.85) saturate(1.1);
+    }
+    .flip-card:hover .card-img {
+      transform: scale(1.1);
+      filter: brightness(.6) saturate(1.3);
+    }
+
+    /* ── KT BADGE ── */
+    .card-badge {
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      font-family: var(--ff-display); font-size: .62rem; letter-spacing: 2px;
+      padding: 4px 11px; border-radius: 20px;
+      background: var(--gold); color: var(--dark);
+      font-weight: 700;
+      box-shadow: 0 2px 12px rgba(0,0,0,.3);
+      transition: opacity .3s, transform .3s;
+    }
+    .flip-card:hover .card-badge { opacity: 0; transform: translateY(-8px); }
+    .silver-badge { background: var(--silver-light); color: var(--silver-deep); }
+
+    /* ── STAGE 1: GOLD CURTAIN (slides up on hover) ── */
+    .card-curtain {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 90px;
+      background: linear-gradient(to top,
+        rgba(26,12,0,.96) 0%,
+        rgba(90,50,5,.88) 50%,
+        transparent 100%);
+      transform: translateY(0);
+      transition: height .5s cubic-bezier(.4,0,.2,1),
+                  transform .5s cubic-bezier(.4,0,.2,1);
+      z-index: 4;
+      display: flex; align-items: flex-end;
+      padding: 0 20px 16px;
+    }
+    .flip-card:hover .card-curtain {
+      height: 140px;
+    }
+    .curtain-name {
+      font-family: var(--ff-display); font-size: .95rem; font-weight: 600;
+      color: var(--gold); letter-spacing: .5px;
+      transform: translateY(4px); opacity: .9;
+      transition: transform .4s ease .1s, opacity .4s ease .1s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .flip-card:hover .curtain-name { transform: translateY(0); opacity: 1; }
+
+    /* Gold shimmer line that sweeps across on hover */
+    .card-shimmer {
+      position: absolute; top: 0; left: -100%;
+      width: 55%; height: 100%;
+      background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(255,215,80,.13) 50%,
+        transparent 70%);
+      z-index: 3; pointer-events: none;
+      transition: left 0s;
+    }
+    .flip-card:hover .card-shimmer {
+      left: 150%;
+      transition: left .75s ease .05s;
+    }
+
+    /* Floating gold particles */
+    .card-particles {
+      position: absolute; inset: 0; z-index: 3;
+      pointer-events: none; overflow: hidden;
+    }
+    .card-particles span {
+      position: absolute;
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold-light);
+      opacity: 0;
+      transition: none;
+    }
+    .flip-card:hover .card-particles span {
+      animation: particle-rise 1.2s ease forwards;
+    }
+    .card-particles span:nth-child(1){ left:15%; bottom:20%; animation-delay:.05s !important; }
+    .card-particles span:nth-child(2){ left:30%; bottom:25%; animation-delay:.15s !important; }
+    .card-particles span:nth-child(3){ left:50%; bottom:18%; animation-delay:.25s !important; }
+    .card-particles span:nth-child(4){ left:65%; bottom:22%; animation-delay:.1s  !important; }
+    .card-particles span:nth-child(5){ left:80%; bottom:28%; animation-delay:.3s  !important; }
+    .card-particles span:nth-child(6){ left:42%; bottom:30%; animation-delay:.2s  !important; width:3px;height:3px; }
+    @keyframes particle-rise {
+      0%   { opacity:0; transform:translateY(0) scale(0); }
+      30%  { opacity:.9; }
+      100% { opacity:0; transform:translateY(-70px) scale(1.5); }
+    }
+
+    /* ── STAGE 2: ENQUIRY PANEL (rises from bottom after .3s delay) ── */
+    .card-enquiry {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      z-index: 6;
+      transform: translateY(100%);
+      transition: transform .55s cubic-bezier(.4,0,.2,1) .3s;
+    }
+    .flip-card:hover .card-enquiry {
+      transform: translateY(0);
+    }
+
+    /* Wave SVG top of panel */
+    .enquiry-wave {
+      display: block; width: 100%;
+      margin-bottom: -2px;
+    }
+    .gold-wave .enquiry-wave { fill: #1a0c00; }
+    .silver-wave .enquiry-wave { fill: #1a1a2e; }
+
+    .enquiry-panel {
+      padding: 14px 20px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .gold-wave .enquiry-panel { background: #1a0c00; }
+    .silver-wave .enquiry-panel { background: #1a1a2e; }
+
+    .ep-top {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .ep-thumb {
+      width: 48px; height: 48px; border-radius: 50%;
+      overflow: hidden; flex-shrink: 0;
+      border: 1.5px solid rgba(212,175,55,.5);
+    }
+    .silver-wave .ep-thumb { border-color: rgba(200,200,224,.5); }
+    .ep-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    .ep-info { flex: 1; min-width: 0; }
+    .ep-info h4 {
+      font-family: var(--ff-display); font-size: .82rem;
+      color: var(--gold-light); font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .silver-wave .ep-info h4 { color: var(--silver-light); }
+    .ep-info p {
+      font-size: .75rem; color: rgba(255,248,231,.55);
+      line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .silver-wave .ep-info p { color: rgba(220,220,240,.55); }
+
+    .btn-enquire {
+      width: 100%;
+      font-family: var(--ff-display); font-size: .7rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 11px 0; border-radius: 6px;
+      background: linear-gradient(90deg, var(--gold-mid), var(--gold), var(--gold-mid));
+      background-size: 200% 100%;
+      color: var(--dark); border: none; cursor: pointer;
+      font-weight: 700;
+      transition: background-position .5s ease, box-shadow .3s, transform .3s;
+      box-shadow: 0 4px 16px rgba(212,175,55,.35);
+    }
+    .btn-enquire:hover {
+      background-position: 100% 0;
+      box-shadow: 0 6px 24px rgba(212,175,55,.6);
+      transform: translateY(-2px);
+    }
+    .silver-wave .btn-enquire {
+      background: linear-gradient(90deg, var(--silver-mid), var(--silver-light), var(--silver-mid));
+      background-size: 200% 100%;
+      color: var(--silver-deep);
+      box-shadow: 0 4px 16px rgba(180,180,220,.3);
+    }
+    .silver-wave .btn-enquire:hover { box-shadow: 0 6px 24px rgba(180,180,220,.55); }
+
+    /* ══════════════════════════════════════
+       ENQUIRY SECTION
+    ══════════════════════════════════════ */
+    .enquiry-section { position:relative; padding:100px 60px; overflow:hidden; }
+    .enquiry-bg { position:absolute; inset:0; background:linear-gradient(135deg,#1a1208 0%,#3d2c10 40%,#1e1608 70%,#2a1e0a 100%); }
+    .enquiry-bg::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 0% 50%,rgba(212,175,55,.08) 0%,transparent 60%); }
+    .enquiry-inner { position:relative; z-index:1; display:flex; gap:60px; align-items:flex-start; max-width:1100px; margin:0 auto; }
+    .enquiry-left { flex:1; }
+    .enquiry-left .eyebrow { color:var(--gold-light); }
+    .enquiry-left .section-title { color:#fff; }
+    .enquiry-left .section-title em { color:var(--gold); }
+    .enquiry-desc { color:rgba(255,248,231,.65); font-size:1.05rem; line-height:1.8; margin:20px 0 36px; }
+    .contact-info { display:flex; flex-direction:column; gap:20px; }
+    .ci-item { display:flex; gap:16px; align-items:flex-start; }
+    .ci-item .icon { font-size:1.3rem; flex-shrink:0; margin-top:2px; }
+    .ci-item div { color:rgba(255,248,231,.7); font-size:.95rem; line-height:1.6; }
+    .ci-item strong { color:var(--gold); font-family:var(--ff-display); font-size:.8rem; letter-spacing:1px; display:block; margin-bottom:2px; }
+    .enquiry-right { flex:1; }
+    .form-card { background:rgba(255,255,255,.04); border:1px solid rgba(212,175,55,.2); border-radius:12px; padding:36px; backdrop-filter:blur(12px); }
+    .form-card h3 { font-family:var(--ff-display); font-size:1.2rem; color:var(--gold); margin-bottom:28px; text-align:center; letter-spacing:2px; }
+    .form-group { margin-bottom:20px; }
+    .form-group label { display:block; font-family:var(--ff-display); font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:rgba(212,175,55,.7); margin-bottom:8px; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:12px 16px; background:rgba(255,255,255,.06); border:1px solid rgba(212,175,55,.2); border-radius:6px; color:rgba(255,248,231,.85); font-family:var(--ff-body); font-size:1rem; outline:none; transition:border-color .35s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); }
+    .form-group select option { background:#2e2010; }
+    .form-group textarea { resize:vertical; }
+    .btn-submit { width:100%; padding:14px; font-family:var(--ff-display); font-size:.8rem; letter-spacing:3px; text-transform:uppercase; background:linear-gradient(135deg,var(--gold-mid),var(--gold)); color:var(--dark); border:none; border-radius:6px; cursor:pointer; font-weight:600; transition:all .35s; box-shadow:0 4px 20px rgba(212,175,55,.3); }
+    .btn-submit:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(212,175,55,.5); }
+    .form-success { margin-top:16px; text-align:center; font-family:var(--ff-display); font-size:.85rem; color:var(--gold-light); letter-spacing:1px; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    .footer { background:linear-gradient(180deg,#0a0806 0%,#1a1208 100%); border-top:1px solid rgba(212,175,55,.15); padding:70px 60px 30px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr; gap:50px; margin-bottom:50px; }
+    .fo-brand .logo-text { font-size:1.4rem; }
+    .fo-brand p { color:rgba(240,208,96,.5); font-size:.9rem; line-height:1.7; margin:14px 0 22px; }
+    .fo-social { display:flex; gap:12px; }
+    .fos { width:46px; height:46px; border-radius:50%; border:1px solid rgba(212,175,55,.3); color:var(--gold); font-family:var(--ff-ui); font-size:.75rem; font-weight:700; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all .35s; }
+    .fos:hover { background:var(--gold); color:var(--dark); }
+    .fo-col h4 { font-family:var(--ff-display); font-size:.75rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:20px; }
+    .fo-col ul { list-style:none; }
+    .fo-col ul li { margin-bottom:10px; }
+    .fo-col ul li a { color:rgba(240,208,96,.5); text-decoration:none; font-size:.9rem; transition:color .35s; }
+    .fo-col ul li a:hover { color:var(--gold); }
+    .cert-badges { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .cert { padding:8px 14px; border:1px solid rgba(212,175,55,.3); border-radius:6px; font-family:var(--ff-display); font-size:.65rem; letter-spacing:1px; text-transform:uppercase; color:var(--gold); text-align:center; line-height:1.5; }
+    .fo-note { font-size:.8rem; color:rgba(240,208,96,.4); line-height:1.6; }
+    .footer-bottom { text-align:center; }
+    .fb-rule { height:1px; background:linear-gradient(to right,transparent,rgba(212,175,55,.3),transparent); margin-bottom:24px; }
+    .footer-bottom p { color:rgba(240,208,96,.4); font-size:.85rem; margin-bottom:6px; }
+    .back-top { position:fixed; bottom:30px; right:30px; z-index:999; width:44px; height:44px; border-radius:50%; background:var(--gold); color:var(--dark); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:.85rem; font-weight:700; opacity:0; pointer-events:none; transition:opacity .35s,transform .35s; box-shadow:0 4px 20px rgba(212,175,55,.4); }
+    .back-top.show { opacity:1; pointer-events:all; }
+    .back-top:hover { transform:translateY(-3px); }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media(max-width:1024px){
+      .navbar,.navbar.scrolled{padding:16px 36px;}
+      .about-section{padding:80px 40px;}
+      .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+    }
+    @media(max-width:768px){
+      .navbar{padding:16px 24px;}
+      .nav-links{display:none;flex-direction:column;position:fixed;inset:0;top:60px;background:rgba(10,6,2,.97);padding:40px 24px;gap:28px;align-items:center;justify-content:center;}
+      /* .nav-links.open{display:flex;} */
+      /* .burger{display:flex;} */
+      .hero-content{padding:0 24px;}
+      .about-section{flex-direction:column;padding:70px 24px;}
+      .about-img-wrap{max-width:100%;}
+      .collection-section,.enquiry-section{padding:70px 24px;}
+      .enquiry-inner{flex-direction:column;}
+      .footer{padding:50px 24px 24px;}
+      .footer-top{grid-template-columns:1fr;gap:36px;}
+    }
+    @media(max-width:480px){
+      .hero-title{font-size:2.4rem;}
+      .products-grid{grid-template-columns:1fr;}
+      .flip-card{height:360px;}
+    }
+
+
+
+
+
+    .hero-bg {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      rgba(10, 6, 2, 0.72),
+      rgba(10, 6, 2, 0.72)
+    ),
+
+    url('https://images.openai.com/static-rsc-4/iZYT4dec3zsMGI77UYhyJSsb_lQBQCJAikzBMWvnAcpi2RonNM7anS23-w4gLU2ivEp_w3DryZirnjuoDgDEKZNnfowpK8XA0EAXXLzZsFBrCxaxmCBgXiGycAOkxeZzI1u8vrGk11dqdpAaK1xmiiLPaMdpGMaWKp78GrlovKA?purpose=inline');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: 0;
+}
+  </style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon"><img src="aarish_logo.png" alt="" width="60px" height="70px"></span>
+    <span class="logo-text">Aarish Jewellers</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gold">Gold</a></li>
+    <li><a href="#silver">Silver</a></li>
+    <li><a href="#enquiry">Enquiry</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">Est. 1985 · Handcrafted Excellence</p>
+    <h1 class="hero-title">
+      Where Gold<br/>
+      <em>Tells Stories</em>
+    </h1>
+    <p class="hero-sub">Exquisite jewellery crafted with generations of artistry. Each piece a timeless heirloom.</p>
+    <div class="hero-btns">
+      <a href="#gold" class="btn btn-gold">Explore Gold</a>
+      <a href="#silver" class="btn btn-outline">View Silver</a>
+    </div>
+  </div>
+  <div class="gem gem1">◈</div>
+  <div class="gem gem2">❋</div>
+  <div class="gem gem3">◈</div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about-section" id="about">
+  <div class="about-img-wrap">
+    <!-- Tall image -->
+    <div class="aimg aimg-tall">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=520&fit=crop&auto=format" alt="Bridal gold jewellery"/>
+    </div>
+    <!-- Two small images -->
+    <div class="aimg aimg-sm">
+      <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=300&h=200&fit=crop&auto=format" alt="Gold necklace"/>
+    </div>
+    <div class="aimg aimg-sm">
+      <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=200&fit=crop&auto=format" alt="Silver bangles"/>
+    </div>
+  </div>
+  <div class="about-text">
+    <span class="eyebrow">Our Story</span>
+    <h2 class="section-title">Crafting Dreams<br/>Since <em>1985</em></h2>
+    <p>Founded in the heart of the city, Swarna Jewels has been the custodian of timeless beauty for over three decades. Every ornament carries the legacy of master artisans who blend age-old techniques with modern sensibility.</p>
+    <p>We source only the finest 22KT & 24KT gold and 925 sterling silver, ensuring each creation is not just jewellery — it's a promise of purity and craftsmanship.</p>
+    <div class="about-stats">
+      <div class="stat"><strong>38+</strong><span>Years</span></div>
+      <div class="stat"><strong>12K+</strong><span>Clients</span></div>
+      <div class="stat"><strong>5K+</strong><span>Designs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GOLD COLLECTION ═══════ -->
+<section class="collection-section gold-section" id="gold">
+  <div class="sec-head">
+    <span class="eyebrow">Pure 22CT &amp; 24CT</span>
+    <h2 class="section-title">Gold Collection</h2>
+    <p class="sec-desc">Resplendent gold articles handcrafted with traditional motifs and contemporary elegance.</p>
+    <div class="divider"><span>⬡</span></div>
+  </div>
+  <div class="products-grid">
+
+    <!-- Gold Card 1 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop&auto=format" alt="Kundan Bridal Necklace"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Kundan Bridal Necklace</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,28 C80,0 160,24 240,10 C320,-4 370,20 400,10 L400,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Kundan Bridal Necklace</h4><p>Handset Kundan stones in 22KT gold with intricate meenakari work</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Kundan Bridal Necklace')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Card 2 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&h=600&fit=crop&auto=format" alt="Temple Gold Haaram"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Temple Gold Haaram</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,14 C60,28 140,0 220,18 C300,36 360,4 400,14 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Temple Gold Haaram</h4><p>Traditional South Indian temple jewellery with deity motifs</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Temple Gold Haaram')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Card 3 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://i.pinimg.com/736x/68/30/3b/68303ba97467a73c603f56efa954242a.jpg" alt="Antique Gold Bangles"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Antique Gold Bangles</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,20 C100,0 180,28 280,12 C350,0 380,22 400,16 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1573408301185-9519f94815b4?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Antique Gold Bangles</h4><p>Set of 4 oxidised gold bangles with engraved peacock motifs</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Antique Gold Bangles')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Card 4 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=600&h=600&fit=crop&auto=format" alt="Jadau Earrings"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Jadau Earrings</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,28 C80,0 160,24 240,10 C320,-4 370,20 400,10 L400,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Jadau Earrings</h4><p>Exquisite Jadau earrings with ruby inlays, perfect for bridal occasions</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Jadau Earrings')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Card 5 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=600&h=600&fit=crop&auto=format" alt="Mango Mala"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Mango Mala</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,14 C60,28 140,0 220,18 C300,36 360,4 400,14 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Mango Mala</h4><p>Classic mango-shaped pendant necklace in pure gold with filigree detailing</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Mango Mala')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold Card 6 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop&auto=format" alt="Polki Diamond Ring"/>
+      <div class="card-badge">22CT</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain"><span class="curtain-name">Polki Diamond Ring</span></div>
+      <div class="card-enquiry gold-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,20 C100,0 180,28 280,12 C350,0 380,22 400,16 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Polki Diamond Ring</h4><p>Uncut polki diamond solitaire set in ornate 22KT yellow gold band</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Polki Diamond Ring')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ SILVER COLLECTION ═══════ -->
+<section class="collection-section silver-section" id="silver">
+  <div class="sec-head">
+    <span class="eyebrow">Pure 92.5 Sterling</span>
+    <h2 class="section-title">Silver Collection</h2>
+    <p class="sec-desc">Gleaming sterling silver articles blending classical artistry with everyday elegance.</p>
+    <div class="divider silver-div"><span>◈</span></div>
+  </div>
+  <div class="products-grid">
+
+    <!-- Silver Card 1 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop&auto=format" alt="Oxidised Tribal Necklace"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Oxidised Tribal Necklace</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,28 C80,0 160,24 240,10 C320,-4 370,20 400,10 L400,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Oxidised Tribal Necklace</h4><p>Handcrafted oxidised silver with tribal motifs and turquoise beads</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Oxidised Tribal Necklace')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silver Card 2 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600&h=600&fit=crop&auto=format" alt="Filigree Jhumka"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Filigree Jhumka</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,14 C60,28 140,0 220,18 C300,36 360,4 400,14 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Filigree Jhumka</h4><p>Delicate wire-work filigree jhumka earrings with pearl drops</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Filigree Jhumka')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silver Card 3 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://static.wixstatic.com/media/17a476_84ea1ef54fe340e190630db7ee86ee55~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90/17a476_84ea1ef54fe340e190630db7ee86ee55~mv2.png" alt="Silver Kada Bracelet"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Silver Kada Bracelet</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,20 C100,0 180,28 280,12 C350,0 380,22 400,16 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1573408301185-9519f94815b4?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Silver Kada Bracelet</h4><p>Bold engraved sterling silver kada with floral border patterns</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Silver Kada Bracelet')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silver Card 4 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&h=600&fit=crop&auto=format" alt="Silver Anklet Pair"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Silver Anklet Pair</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,28 C80,0 160,24 240,10 C320,-4 370,20 400,10 L400,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Silver Anklet Pair</h4><p>Elegant payal anklets with traditional ghungroo bells and floral charm</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Silver Anklet Pair')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silver Card 5 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=600&fit=crop&auto=format" alt="Moonstone Pendant Set"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Moonstone Pendant Set</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,14 C60,28 140,0 220,18 C300,36 360,4 400,14 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Moonstone Pendant Set</h4><p>Sterling silver pendant with genuine moonstone and matching studs</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Moonstone Pendant Set')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silver Card 6 -->
+    <div class="flip-card">
+      <img class="card-img" src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=600&h=600&fit=crop&auto=format" alt="Meenakari Ring"/>
+      <div class="card-badge silver-badge">92.5</div>
+      <div class="card-shimmer"></div>
+      <div class="card-particles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="card-curtain" style="background:linear-gradient(to top,rgba(20,20,40,.96) 0%,rgba(60,60,100,.88) 50%,transparent 100%)"><span class="curtain-name" style="color:var(--silver-light)">Meenakari Ring</span></div>
+      <div class="card-enquiry silver-wave">
+        <svg class="enquiry-wave" viewBox="0 0 400 28" preserveAspectRatio="none"><path d="M0,20 C100,0 180,28 280,12 C350,0 380,22 400,16 L400,28 L0,28 Z"/></svg>
+        <div class="enquiry-panel">
+          <div class="ep-top">
+            <div class="ep-thumb"><img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=120&h=120&fit=crop&auto=format" alt=""/></div>
+            <div class="ep-info"><h4>Meenakari Ring</h4><p>Colourful enamel meenakari work ring in sterling silver with floral design</p></div>
+          </div>
+          <button class="btn-enquire" onclick="scrollToEnquiry('Meenakari Ring')">Enquire Now ✦</button>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- ═══════ ENQUIRY ═══════ -->
+<section class="enquiry-section" id="enquiry">
+  <div class="enquiry-bg"></div>
+  <div class="enquiry-inner">
+    <div class="enquiry-left">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="section-title">Custom Orders &amp;<br/><em>Enquiries</em></h2>
+      <p class="enquiry-desc" style="font-family: 'Times New Roman', Times, serif;">Have a special design in mind? Want to know the current gold rate? Our jewellery experts are here to help.</p>
+      <div class="contact-info">
+        <div class="ci-item" style="font-family: 'Times New Roman', Times, serif;"><span class="icon">📍</span><div><strong>Visit Us</strong>70, Periyar Street, Behind VOC market, Salem - 636001</div></div>
+        <div class="ci-item" style="font-family: 'Times New Roman', Times, serif;"><span class="icon">📞</span><div><strong>Call Us</strong>+91 98941 57857</div></div>
+        <div class="ci-item" style="font-family: 'Times New Roman', Times, serif;"><span class="icon">🕐</span><div><strong>Working Hours</strong>Mon–Sat: 10 AM – 8 PM & Sun: 10 AM - 3 PM </div></div>
+      </div>
+    </div>
+    <div class="enquiry-right">
+      <div class="form-card">
+        <h3>Send Enquiry</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" id="fname" placeholder="Your Name"/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="femail" placeholder="you@example.com"/></div>
+        <div class="form-group">
+          <label>Item of Interest</label>
+          <select id="fitem">
+            <option value="">— Select a category —</option>
+            <optgroup label="Gold" style="background-color: #b8860b;">
+              <option>Kundan Bridal Necklace</option>
+              <option>Temple Gold Haaram</option>
+              <option>Antique Gold Bangles</option>
+              <option>Jadau Earrings</option>
+              <option>Mango Mala</option>
+              <option>Polki Diamond Ring</option>
+            </optgroup>
+            <optgroup label="Silver" style="background-color: #b8860b;">
+              <option>Oxidised Tribal Necklace</option>
+              <option>Filigree Jhumka</option>
+              <option>Silver Kada Bracelet</option>
+              <option>Silver Anklet Pair</option>
+              <option>Moonstone Pendant Set</option>
+              <option>Meenakari Ring</option>
+            </optgroup>
+            <option style="background-color: #b8860b;">Custom Design</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Your Message</label><textarea id="fmsg" rows="3" placeholder="Tell us about your requirement…"></textarea></div>
+        <button class="btn-submit" onclick="submitEnquiry()">Send Enquiry ✦</button>
+        <div id="form-success" class="form-success" style="display:none">✅ Thank you! We'll contact you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="fo-brand">
+      <div class="nav-logo"><span class="logo-icon"><img src="aarish_logo.png" alt="" width="60px" height="60px"></span><span class="logo-text">Aarish Jewellers</span></div>
+      <p>Timeless elegance, pure craftsmanship. A legacy of gold since 1985.</p>
+      <div class="fo-social">
+        <a href="https://www.facebook.com/share/1avLMrRr7f/" class="fos"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/aarishjewellers?igsh=MWpsN3JxcGhwNzFsZw==" class="fos"><i class="fa-brands fa-instagram"></i></a>
+        <!-- <a href="#" class="fos">▶</a>
+        <a href="#" class="fos">✆</a> -->
+      </div>
+    </div>
+    <div class="fo-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#gold">Gold Collection</a></li><li><a href="#silver">Silver Collection</a></li><li><a href="#enquiry">Enquiry</a></li></ul></div>
+    <div class="fo-col"><h4>Services</h4><ul><li><a href="#">Custom Jewellery</a></li><li><a href="#">Gold Exchange</a></li><li><a href="#">Repair &amp; Polish</a></li></ul></div>
+    <div class="fo-col">
+      <h4>Certifications</h4>
+      <div class="cert-badges">
+        <div class="cert">BIS<br/>Hallmark</div>
+        <div class="cert">ISO<br/>9001</div>
+        <div class="cert">GIA<br/>Certified</div>
+      </div>
+      <p class="fo-note">All gold certified by Bureau of Indian Standards</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="fb-rule"></div>
+    <p>© 2025 Aarish Jewellers. All rights reserved. | Crafted with ♥ in India</p>
+    <p style="font-size:.75rem;opacity:.6;margin-top:4px">Prices shown are indicative. Contact us for current rates.</p>
+  </div>
+</footer>
+
+<a href="#home" class="back-top" id="backTop">▲</a>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  const bt  = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    bt.classList.toggle('show', window.scrollY > 200);
+    highlightNav();
+  });
+
+  // Active nav
+  function highlightNav() {
+    const sections = document.querySelectorAll('section[id]');
+    const sy = window.scrollY + 120;
+    sections.forEach(sec => {
+      const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+      if (!link) return;
+      if (sy >= sec.offsetTop && sy < sec.offsetTop + sec.offsetHeight) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }
+
+  // Burger
+  const burger   = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    const spans = burger.querySelectorAll('span');
+    const open  = navLinks.classList.contains('open');
+    spans[0].style.transform = open ? 'rotate(45deg) translate(5px,5px)'  : '';
+    spans[1].style.opacity   = open ? '0' : '1';
+    spans[2].style.transform = open ? 'rotate(-45deg) translate(5px,-5px)' : '';
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => { navLinks.classList.remove('open'); burger.querySelectorAll('span').forEach(s => { s.style.transform=''; s.style.opacity='1'; }); });
+  });
+
+  // Scroll-reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  const css = document.createElement('style');
+  css.textContent = '.flip-card{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}.flip-card.visible{opacity:1;transform:translateY(0)}';
+  document.head.appendChild(css);
+  document.querySelectorAll('.flip-card').forEach((c, i) => { c.style.transitionDelay = (i % 3) * 0.1 + 's'; obs.observe(c); });
+
+  // Scroll to enquiry with pre-fill
+  function scrollToEnquiry(name) {
+    document.getElementById('enquiry').scrollIntoView({ behavior:'smooth' });
+    setTimeout(() => {
+      const sel = document.getElementById('fitem');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === name) { sel.selectedIndex = i; break; }
+      }
+      const card = document.querySelector('.form-card');
+      card.style.transition = 'box-shadow .4s';
+      card.style.boxShadow  = '0 0 0 2px rgba(212,175,55,.7), 0 20px 60px rgba(0,0,0,.3)';
+      setTimeout(() => card.style.boxShadow = '', 1200);
+    }, 700);
+  }
+
+  // Form submit
+  function submitEnquiry() {
+      const name  = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      const email = document.getElementById('femail').value.trim();
+      const item  = document.getElementById('fitem').value;
+      const msg   = document.getElementById('fmsg').value.trim();
+
+      if (!name || !phone || !email || !item) {
+        alert("Please fill all required fields");
+        return;
+      }
+
+      // YOUR WHATSAPP NUMBER
+      const ownerNumber = "917448612323";
+
+      // Message
+    //   const text =
+    // `✨ Hello, AARISH JEWELLERS  ✨
+
+    // 👤 I'm a ${name}
+    // 📞 Phone: ${phone}
+    // 📧 Email: ${email}
+    // 💍 Item: ${item}
+
+    // 📝 Message:
+    // ${msg}`;
+
+
+    if (msg == ""){
+
+    }
+
+      const text =
+      `Hello Aarish Jewellers 
+
+My name is ${name},
+I would like to enquire about "${item}"
+${msg ? `Description: ${msg}\n` : ""}
+Contact Number: ${phone}
+Please share more details. Thank you!`;
+
+
+
+
+      // Encode URL
+      const whatsappURL =
+        `https://wa.me/${ownerNumber}?text=${encodeURIComponent(text)}`;
+
+      // Open WhatsApp
+      window.open(whatsappURL, '_blank');
+  }
+</script>
+</body>
+</html>
